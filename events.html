@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Calendar - Revelation Missions International Ministries</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FullCalendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Events Page Specific Styles */
+        .events-hero {
+            background: linear-gradient(rgba(26, 86, 219, 0.9), rgba(30, 58, 138, 0.9)), 
+                        url('../assets/events-bg.jpg') center/cover no-repeat;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+            margin-top: 76px;
+        }
+        
+        .calendar-section {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .calendar-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .fc {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .fc-toolbar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+        
+        .fc-button-primary {
+            background-color: var(--primary-blue) !important;
+            border-color: var(--primary-blue) !important;
+        }
+        
+        .fc-button-primary:hover {
+            background-color: var(--dark-blue) !important;
+            border-color: var(--dark-blue) !important;
+        }
+        
+        .fc-daygrid-event {
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+        
+        .event-category-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .worship-badge { background-color: #3b82f6; color: white; }
+        .prayer-badge { background-color: #8b5cf6; color: white; }
+        .youth-badge { background-color: #10b981; color: white; }
+        .conference-badge { background-color: #f59e0b; color: white; }
+        .community-badge { background-color: #ef4444; color: white; }
+        .training-badge { background-color: #06b6d4; color: white; }
+        
+        .upcoming-events {
+            padding: 80px 0;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .event-date {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            min-width: 100px;
+        }
+        
+        .event-day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .event-content {
+            padding: 25px;
+            flex: 1;
+        }
+        
+        .event-time {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .event-title {
+            color: var(--dark-blue);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .event-description {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .event-location {
+            color: #64748b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .featured-event {
+            border: 3px solid var(--primary-blue);
+            position: relative;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .registration-section {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .registration-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .events-filter {
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #64748b;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-register {
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-register:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.3);
+        }
+        
+        .btn-details {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-details:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .past-events {
+            padding: 80px 0;
+        }
+        
+        .past-event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .past-event-title {
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .past-event-date {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .photo-gallery {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .events-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .calendar-container {
+                padding: 20px;
+            }
+            
+            .registration-form {
+                padding: 25px;
+            }
+            
+            .event-card {
+                margin-bottom: 20px;
+            }
+            
+            .event-actions {
+                flex-direction: column;
+            }
+            
+            .btn-register, .btn-details {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo.png" alt="RMIM Logo" height="50">
+                <span class="brand-text">Revelation Missions</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate" href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Events Hero -->
+    <section class="events-hero" data-aos="fade-down">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Upcoming Events & Calendar</h1>
+            <p class="lead mb-4">Stay connected with our spiritual gatherings, conferences, and community events</p>
+            <div class="mt-4">
+                <a href="#calendar" class="btn btn-light btn-lg me-3"><i class="fas fa-calendar-alt me-2"></i>View Calendar</a>
+                <a href="#upcoming" class="btn btn-outline-light btn-lg"><i class="fas fa-list me-2"></i>Upcoming Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Calendar -->
+    <section class="calendar-section" id="calendar">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Events Calendar</h2>
+                    <p class="section-subtitle">Browse and filter our monthly schedule of events</p>
+                </div>
+            </div>
+            
+            <!-- Event Categories Filter -->
+            <div class="events-filter" data-aos="fade-up">
+                <h5 class="mb-3">Filter by Category:</h5>
+                <div>
+                    <button class="filter-btn active" data-category="all">All Events</button>
+                    <button class="filter-btn" data-category="worship"><span class="event-category-badge worship-badge">Worship</span> Worship Services</button>
+                    <button class="filter-btn" data-category="prayer"><span class="event-category-badge prayer-badge">Prayer</span> Prayer Meetings</button>
+                    <button class="filter-btn" data-category="youth"><span class="event-category-badge youth-badge">Youth</span> Youth Events</button>
+                    <button class="filter-btn" data-category="conference"><span class="event-category-badge conference-badge">Conference</span> Conferences</button>
+                    <button class="filter-btn" data-category="community"><span class="event-category-badge community-badge">Community</span> Community Outreach</button>
+                    <button class="filter-btn" data-category="training"><span class="event-category-badge training-badge">Training</span> Training Sessions</button>
+                </div>
+            </div>
+            
+            <!-- Calendar Container -->
+            <div class="calendar-container" data-aos="fade-up" data-aos-delay="100">
+                <div id="calendar"></div>
+            </div>
+            
+            <!-- Legend -->
+            <div class="row mt-4">
+                <div class="col-lg-12">
+                    <div class="alert alert-light" data-aos="fade-up">
+                        <h6 class="mb-3"><i class="fas fa-key me-2"></i>Event Categories:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="event-category-badge worship-badge">Worship Services</span>
+                            <span class="event-category-badge prayer-badge">Prayer Meetings</span>
+                            <span class="event-category-badge youth-badge">Youth Events</span>
+                            <span class="event-category-badge conference-badge">Conferences</span>
+                            <span class="event-category-badge community-badge">Community Outreach</span>
+                            <span class="event-category-badge training-badge">Training Sessions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming-events" id="upcoming">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Featured & Upcoming Events</h2>
+                    <p class="section-subtitle">Don't miss these special gatherings</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Featured Event -->
+                <div class="col-lg-12 mb-5" data-aos="zoom-in">
+                    <div class="event-card featured-event">
+                        <div class="featured-badge">FEATURED EVENT</div>
+                        <div class="d-md-flex">
+                            <div class="event-date">
+                                <div class="event-day">15</div>
+                                <div class="event-month">MAR</div>
+                                <div class="mt-2">2024</div>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-time"><i class="fas fa-clock"></i> 9:00 AM - 4:00 PM</div>
+                                <h3 class="event-title">Annual Revelation Conference 2024: "Divine Awakening"</h3>
+                                <div class="mb-3">
+                                    <span class="event-category-badge conference-badge">Conference</span>
+                                    <span class="event-category-badge worship-badge">Worship</span>
+                                    <span class="event-category-badge training-badge">Training</span>
+                                </div>
+                                <p class="event-description">Join us for our annual flagship conference featuring renowned speakers, powerful worship sessions, and transformative workshops. This year's theme focuses on spiritual awakening and societal transformation. Open to all ages and backgrounds.</p>
+                                <div class="event-location"><i class="fas fa-map-marker-alt"></i> RMIM Main Sanctuary & International Conference Center</div>
+                                <div class="event-actions">
+                                    <button class="btn-register" data-bs-toggle="modal" data-bs-target="#registrationModal">
+                                        <i class="fas fa-user-plus me-2"></i>Register Now
+                                    </button>
+                                    <button class="btn-details" data-bs-toggle="modal" data-bs-target="#eventDetailsModal">
+                                        <i class="fas fa-info-circle me-2"></i>Event Details
+                                    </button>
+                                    <button class="btn-details">
+                                        <i class="fas fa-share-alt me-2"></i>Share Event
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Regular Events -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card">
+                        <div class="d-md-flex">
+                            <div class="event-date">
+                                <div class="event-day">22</div>
+                                <div class="event-month">FEB</div>
+                                <div class="mt-2">2024</div>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-time"><i class="fas fa-clock"></i> 6:00 PM - 9:00 PM</div>
+                                <h3 class="event-title">Night of Prophetic Prayers & Breakthrough</h3>
+                                <div class="mb-3">
+                                    <span class="event-category-badge prayer-badge">Prayer</span>
+                                    <span class="event-category-badge worship-badge">Worship</span>
+                                </div>
+                                <p class="event-description">An intense night of prophetic intercession, declarations, and spiritual warfare. Experience breakthrough in every area of your life.</p>
+                                <div class="event-location"><i class="fas fa-map-marker-alt"></i> Main Sanctuary</div>
+                                <div class="event-actions">
+                                    <button class="btn-register" onclick="registerForEvent('Night of Prophetic Prayers')">
+                                        <i class="fas fa-user-plus me-2"></i>Register
+                                    </button>
+                                    <button class="btn-details">
+                                        <i class="fas fa-info-circle me-2"></i>Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card">
+                        <div class="d-md-flex">
+                            <div class="event-date">
+                                <div class="event-day">29</div>
+                                <div class="event-month">FEB</div>
+                                <div class="mt-2">2024</div>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-time"><i class="fas fa-clock"></i> 4:00 PM - 7:00 PM</div>
+                                <h3 class="event-title">Youth Empowerment Summit: "Next Generation Leaders"</h3>
+                                <div class="mb-3">
+                                    <span class="event-category-badge youth-badge">Youth</span>
+                                    <span class="event-category-badge training-badge">Training</span>
+                                </div>
+                                <p class="event-description">Special gathering for youth and young adults focusing on leadership development, career guidance, and spiritual growth.</p>
+                                <div class="event-location"><i class="fas fa-map-marker-alt"></i> Youth Center Auditorium</div>
+                                <div class="event-actions">
+                                    <button class="btn-register" onclick="registerForEvent('Youth Empowerment Summit')">
+                                        <i class="fas fa-user-plus me-2"></i>Register
+                                    </button>
+                                    <button class="btn-details">
+                                        <i class="fas fa-info-circle me-2"></i>Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card">
+                        <div class="d-md-flex">
+                            <div class="event-date">
+                                <div class="event-day">07</div>
+                                <div class="event-month">MAR</div>
+                                <div class="mt-2">2024</div>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-time"><i class="fas fa-clock"></i> 10:00 AM - 2:00 PM</div>
+                                <h3 class="event-title">Community Outreach: Food & Clothing Drive</h3>
+                                <div class="mb-3">
+                                    <span class="event-category-badge community-badge">Community</span>
+                                </div>
+                                <p class="event-description">Join us as we serve our local community by distributing essential supplies to families in need. Volunteers needed!</p>
+                                <div class="event-location"><i class="fas fa-map-marker-alt"></i> Community Outreach Center</div>
+                                <div class="event-actions">
+                                    <button class="btn-register" onclick="registerForEvent('Community Outreach')">
+                                        <i class="fas fa-user-plus me-2"></i>Volunteer
+                                    </button>
+                                    <button class="btn-details">
+                                        <i class="fas fa-info-circle me-2"></i>Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="event-card">
+                        <div class="d-md-flex">
+                            <div class="event-date">
+                                <div class="event-day">14</div>
+                                <div class="event-month">MAR</div>
+                                <div class="mt-2">2024</div>
+                            </div>
+                            <div class="event-content">
+                                <div class="event-time"><i class="fas fa-clock"></i> 6:00 PM - 8:00 PM</div>
+                                <h3 class="event-title">Marriage Enrichment Workshop</h3>
+                                <div class="mb-3">
+                                    <span class="event-category-badge training-badge">Training</span>
+                                </div>
+                                <p class="event-description">Special workshop for married couples focusing on communication, conflict resolution, and spiritual unity.</p>
+                                <div class="event-location"><i class="fas fa-map-marker-alt"></i> Family Life Center</div>
+                                <div class="event-actions">
+                                    <button class="btn-register" onclick="registerForEvent('Marriage Workshop')">
+                                        <i class="fas fa-user-plus me-2"></i>Register
+                                    </button>
+                                    <button class="btn-details">
+                                        <i class="fas fa-info-circle me-2"></i>Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Registration -->
+    <section class="registration-section" id="register">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="registration-form" data-aos="zoom-in">
+                        <div class="text-center mb-5">
+                            <h2 class="section-title">Event Registration</h2>
+                            <p class="section-subtitle">Secure your spot for upcoming events</p>
+                        </div>
+                        
+                        <form id="eventRegistrationForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label" for="firstName">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label" for="lastName">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label" for="email">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label" for="phone">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="eventSelect">Select Event *</label>
+                                <select class="form-select" id="eventSelect" required>
+                                    <option value="">Choose an event...</option>
+                                    <option value="conference">Annual Revelation Conference 2024 (Mar 15)</option>
+                                    <option value="prayer">Night of Prophetic Prayers (Feb 22)</option>
+                                    <option value="youth">Youth Empowerment Summit (Feb 29)</option>
+                                    <option value="community">Community Outreach (Mar 7)</option>
+                                    <option value="marriage">Marriage Enrichment Workshop (Mar 14)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="attendees">Number of Attendees *</label>
+                                <select class="form-select" id="attendees" required>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5+ People</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Special Requirements</label>
+                                <textarea class="form-control" id="requirements" rows="3" placeholder="Any dietary restrictions, accessibility needs, or special requests..."></textarea>
+                            </div>
+                            
+                            <div class="form-group form-check mb-4">
+                                <input type="checkbox" class="form-check-input" id="newsletter" checked>
+                                <label class="form-check-label" for="newsletter">Subscribe to event updates and announcements</label>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Registration
+                                </button>
+                                <p class="text-muted mt-3 small">You'll receive a confirmation email within 24 hours</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="photo-gallery">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Event Gallery</h2>
+                    <p class="section-subtitle">Memories from our past gatherings</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="gallery-item">
+                        <img src="assets/event1.jpg" alt="Annual Conference 2023">
+                        <div class="gallery-overlay">
+                            <h5 class="mb-0">Annual Conference 2023</h5>
+                            <p class="small mb-0">Over 2,000 attendees</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="assets/event2.jpg" alt="Youth Camp">
+                        <div class="gallery-overlay">
+                            <h5 class="mb-0">Youth Summer Camp 2023</h5>
+                            <p class="small mb-0">500+ youth participants</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="assets/event3.jpg" alt="Community Outreach">
+                        <div class="gallery-overlay">
+                            <h5 class="mb-0">Community Food Drive</h5>
+                            <p class="small mb-0">Serving 300+ families</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <img src="assets/logo.png" alt="RMIM Logo" height="40" class="mb-3">
+                    <p>Revelation Missions International Ministries is a registered 501(c)(3) non-profit organization dedicated to global evangelism and humanitarian service.</p>
+                    <div class="mt-3">
+                        <a href="#calendar" class="btn btn-sm btn-outline-light">
+                            <i class="fas fa-calendar me-1"></i> View Full Calendar
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Upcoming Events</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Feb 22: Prophetic Prayer Night</a></li>
+                        <li><a href="#">Feb 29: Youth Summit</a></li>
+                        <li><a href="#">Mar 7: Community Outreach</a></li>
+                        <li><a href="#">Mar 15: Annual Conference</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Event Inquiries</h5>
+                    <p class="small">For questions about events:</p>
+                    <p><i class="fas fa-envelope"></i> events@revelationmissions.org</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567 ext. 2</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Revelation Missions International Ministries. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p><a href="#">Event Policies</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Event Details Modal -->
+    <div class="modal fade" id="eventDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Event Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h4>Annual Revelation Conference 2024: "Divine Awakening"</h4>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-calendar me-2"></i>Date:</strong> March 15, 2024</p>
+                            <p><strong><i class="fas fa-clock me-2"></i>Time:</strong> 9:00 AM - 4:00 PM</p>
+                            <p><strong><i class="fas fa-map-marker-alt me-2"></i>Location:</strong> RMIM Main Sanctuary</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-users me-2"></i>Expected:</strong> 2,000+ Attendees</p>
+                            <p><strong><i class="fas fa-tag me-2"></i>Category:</strong> Conference</p>
+                            <p><strong><i class="fas fa-dollar-sign me-2"></i>Cost:</strong> Free Admission</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h5>Event Description</h5>
+                        <p>Join us for our annual flagship conference featuring renowned speakers, powerful worship sessions, and transformative workshops. This year's theme focuses on spiritual awakening and societal transformation.</p>
+                        
+                        <h5 class="mt-4">Schedule</h5>
+                        <ul>
+                            <li>9:00 AM - Registration & Welcome</li>
+                            <li>10:00 AM - Morning Worship Session</li>
+                            <li>11:00 AM - Keynote Address: Dr. Jonathan Williams</li>
+                            <li>12:30 PM - Lunch Break</li>
+                            <li>1:30 PM - Breakout Workshops</li>
+                            <li>3:00 PM - Afternoon Session & Prayer</li>
+                            <li>4:00 PM - Closing & Benediction</li>
+                        </ul>
+                        
+                        <h5 class="mt-4">Featured Speakers</h5>
+                        <div class="d-flex flex-wrap gap-3">
+                            <span class="badge bg-primary">Dr. Jonathan Williams</span>
+                            <span class="badge bg-primary">Pastor Sarah Williams</span>
+                            <span class="badge bg-primary">Bishop Michael Thompson</span>
+                            <span class="badge bg-primary">Dr. Grace Chen</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registrationModal">Register Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal fade" id="registrationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quick Registration</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>You are registering for: <strong>Annual Revelation Conference 2024</strong></p>
+                    <div class="mb-3">
+                        <label for="quickEmail" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="quickEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="quickName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="quickName" placeholder="John Doe">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="quickNewsletter">
+                        <label class="form-check-label" for="quickNewsletter">
+                            Send me event updates
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitQuickRegistration()">Register</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize FullCalendar
+            const calendarEl = document.getElementById('calendar');
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,listMonth'
+                },
+                events: [
+                    {
+                        title: 'Sunday Worship Service',
+                        start: '2024-02-25T08:00:00',
+                        end: '2024-02-25T14:00:00',
+                        className: 'worship-badge',
+                        extendedProps: {
+                            category: 'worship'
+                        }
+                    },
+                    {
+                        title: 'Servants Prayer',
+                        start: '2024-02-26T18:00:00',
+                        end: '2024-02-26T19:30:00',
+                        className: 'prayer-badge',
+                        extendedProps: {
+                            category: 'prayer'
+                        }
+                    },
+                    {
+                        title: 'Prophetic Prayers',
+                        start: '2024-02-27T18:00:00',
+                        end: '2024-02-27T20:00:00',
+                        className: 'prayer-badge',
+                        extendedProps: {
+                            category: 'prayer'
+                        }
+                    },
+                    {
+                        title: 'Guidance & Counseling',
+                        start: '2024-02-28T16:00:00',
+                        end: '2024-02-28T19:00:00',
+                        className: 'training-badge',
+                        extendedProps: {
+                            category: 'training'
+                        }
+                    },
+                    {
+                        title: 'Night of Prophetic Prayers',
+                        start: '2024-02-22T18:00:00',
+                        end: '2024-02-22T21:00:00',
+                        className: 'prayer-badge',
+                        extendedProps: {
+                            category: 'prayer'
+                        }
+                    },
+                    {
+                        title: 'Youth Empowerment Summit',
+                        start: '2024-02-29T16:00:00',
+                        end: '2024-02-29T19:00:00',
+                        className: 'youth-badge',
+                        extendedProps: {
+                            category: 'youth'
+                        }
+                    },
+                    {
+                        title: 'Deliverance Service',
+                        start: '2024-03-01T18:00:00',
+                        end: '2024-03-01T21:00:00',
+                        className: 'worship-badge',
+                        extendedProps: {
+                            category: 'worship'
+                        }
+                    },
+                    {
+                        title: 'Community Outreach',
+                        start: '2024-03-07T10:00:00',
+                        end: '2024-03-07T14:00:00',
+                        className: 'community-badge',
+                        extendedProps: {
+                            category: 'community'
+                        }
+                    },
+                    {
+                        title: 'Marriage Workshop',
+                        start: '2024-03-14T18:00:00',
+                        end: '2024-03-14T20:00:00',
+                        className: 'training-badge',
+                        extendedProps: {
+                            category: 'training'
+                        }
+                    },
+                    {
+                        title: 'Annual Revelation Conference',
+                        start: '2024-03-15T09:00:00',
+                        end: '2024-03-15T16:00:00',
+                        className: 'conference-badge',
+                        extendedProps: {
+                            category: 'conference'
+                        }
+                    },
+                    {
+                        title: 'Choir Practice',
+                        start: '2024-03-02T10:00:00',
+                        end: '2024-03-02T13:00:00',
+                        className: 'worship-badge',
+                        extendedProps: {
+                            category: 'worship'
+                        }
+                    }
+                ],
+                eventClick: function(info) {
+                    alert('Event: ' + info.event.title + '\n' +
+                          'Start: ' + info.event.start.toLocaleString() + '\n' +
+                          'Click "Register" button to sign up for this event.');
+                },
+                eventDisplay: 'block'
+            });
+            
+            calendar.render();
+            
+            // Filter events by category
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    if (category === 'all') {
+                        // Show all events
+                        calendar.getEvents().forEach(event => {
+                            event.setProp('display', 'auto');
+                        });
+                    } else {
+                        // Filter events
+                        calendar.getEvents().forEach(event => {
+                            if (event.extendedProps.category === category) {
+                                event.setProp('display', 'auto');
+                            } else {
+                                event.setProp('display', 'none');
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Event registration form
+            const registrationForm = document.getElementById('eventRegistrationForm');
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    event: document.getElementById('eventSelect').value,
+                    attendees: document.getElementById('attendees').value,
+                    requirements: document.getElementById('requirements').value,
+                    newsletter: document.getElementById('newsletter').checked
+                };
+                
+                // Show loading state
+                const submitBtn = registrationForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success alert-dismissible fade show mt-4';
+                    alertDiv.innerHTML = `
+                        <h5><i class="fas fa-check-circle me-2"></i>Registration Successful!</h5>
+                        <p>Thank you for registering. A confirmation email has been sent to <strong>${formData.email}</strong>.</p>
+                        <p class="mb-0">Event details and joining instructions will follow within 24 hours.</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                    
+                    registrationForm.parentNode.insertBefore(alertDiv, registrationForm.nextSibling);
+                    
+                    // Reset form
+                    registrationForm.reset();
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Close modal if open
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('registrationModal'));
+                    if (modal) modal.hide();
+                    
+                }, 1500);
+            });
+            
+            // Quick registration function
+            window.registerForEvent = function(eventName) {
+                alert(`Quick registration for: ${eventName}\n\nPlease fill out the full registration form below.`);
+                document.getElementById('eventSelect').value = eventName.toLowerCase().includes('conference') ? 'conference' : 
+                                                               eventName.toLowerCase().includes('prayer') ? 'prayer' :
+                                                               eventName.toLowerCase().includes('youth') ? 'youth' :
+                                                               eventName.toLowerCase().includes('community') ? 'community' : 'marriage';
+                document.getElementById('eventRegistrationForm').scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            window.submitQuickRegistration = function() {
+                const email = document.getElementById('quickEmail').value;
+                const name = document.getElementById('quickName').value;
+                
+                if (!email || !name) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('registrationModal'));
+                if (modal) modal.hide();
+                
+                // Show success message
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                alertDiv.style.top = '20px';
+                alertDiv.style.right = '20px';
+                alertDiv.style.zIndex = '1060';
+                alertDiv.style.maxWidth = '350px';
+                alertDiv.innerHTML = `
+                    <h6><i class="fas fa-check-circle me-2"></i>Registration Submitted!</h6>
+                    <p class="mb-0">Thank you ${name}. Confirmation sent to ${email}.</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 5000);
+            };
+            
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>S

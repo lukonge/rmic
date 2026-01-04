@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | RMIM</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(rgba(26, 86, 219, 0.9), rgba(30, 58, 138, 0.9)), 
+                        url('../assets/about-bg.jpg') center/cover no-repeat;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+            margin-top: 76px;
+        }
+        
+        .mission-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .mission-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .mission-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .history-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--secondary-blue));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            width: 45%;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            left: 55%;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: -25px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(26, 86, 219, 0.3);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -60px;
+        }
+        
+        .timeline-content h4 {
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        
+        .leadership-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .leader-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .leader-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .leader-card:hover .leader-img img {
+            transform: scale(1.05);
+        }
+        
+        .leader-info {
+            padding: 30px;
+        }
+        
+        .leader-name {
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .leader-title {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .leader-bio {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .core-values {
+            padding: 100px 0;
+        }
+        
+        .value-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+        
+        .value-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+        
+        .value-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .value-card h4 {
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        
+        .global-reach {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .counter-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .counter {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .counter-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+            
+            .timeline-year {
+                left: 0 !important;
+                right: auto !important;
+            }
+            
+            .counter {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .mission-card, .leader-card, .value-card {
+                margin-bottom: 30px;
+            }
+            
+            .counter-item {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="RMIM Logo" height="50">
+                <span class="brand-text">Revelation Missions</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate" href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero" data-aos="fade-down">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Our Story & Mission</h1>
+            <p class="lead mb-4">For over two decades, we've been transforming lives through divine revelation and compassionate service</p>
+            <div class="mt-5">
+                <a href="#mission" class="btn btn-light btn-lg me-3">Our Mission</a>
+                <a href="#leadership" class="btn btn-outline-light btn-lg">Meet Our Leaders</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-section" id="mission">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Our Purpose & Vision</h2>
+                    <p class="section-subtitle">Guided by divine revelation, driven by compassion</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To reveal Christ's love to the world through evangelism, discipleship, and humanitarian service, empowering individuals to discover their divine purpose and transform their communities.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To establish a global network of spiritually awakened communities where every individual experiences God's revelation, achieves personal transformation, and contributes to societal reformation.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Our Mandate</h3>
+                        <p>"To preach deliverance to the captives, recovery of sight to the blind, to set at liberty those who are oppressed, and to proclaim the acceptable year of the Lord." - Luke 4:18-19</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline -->
+    <section class="history-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Our Journey Through Time</h2>
+                    <p class="section-subtitle">From humble beginnings to global impact</p>
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-year">2011</div>
+                    <div class="timeline-content">
+                        <h4>The Beginning</h4>
+                        <p>Revelation Missions was founded by Prophet Elisha Lukonge in a small community center with just 12 members. The first service emphasized "Divine Revelation for Personal Transformation."</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-content">
+                        <h4>Global Recognition</h4>
+                        <p>We are working hard uncder the guidance of the Holy spirit to reach out the nations with our ministry to aid and build the body of Christ.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-content">
+                        <h4>Digital Transformation</h4>
+                        <p>Launched our digital ministry platform, reaching thousands online. Began broadcasting services globally and established virtual programs.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h4>Current Impact</h4>
+                        <p>Now active in 8 countries with over 10000 members worldwide. Continuing to expand our mission through technology, education, and community transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="leadership-section" id="leadership">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Meet Our Leadership Team</h2>
+                    <p class="section-subtitle">Guided by experienced spiritual leaders</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Senior Pastor -->
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="leader.jpg" alt="Prophet Elisha Lukonge">
+                        </div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Prophet Elisha Lukonge</h3>
+                            <div class="leader-title">Founder & Senior Pastor</div>
+                            <p class="leader-bio">With over 25 years of ministerial experience, His visionary leadership has guided RMIM's expansion to 5 countries.</p>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="fas fa-envelope me-1"></i> Contact</a>
+                                <a href="#" class="btn btn-sm btn-outline-primary"><i class="fas fa-book me-1"></i> Publications</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Co-Pastor -->
+                <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="co-pastor.png" alt="Prophetess Lilian Lukonge">
+                        </div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Prophetess Lilian Lukonge</h3>
+                            <div class="leader-title">Co-Pastor & Director of Ministries</div>
+                            <p class="leader-bio">Prophetess Lilian Lukonge oversees all ministry operations and women's empowerment programs. With a Master's in Christian Counseling, she has developed RMIM's counseling and family restoration initiatives. She leads the global "Women of Revelation" fellowship with over 5,000 members across 10 countries.</p>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="fas fa-envelope me-1"></i> Contact</a>
+                                <a href="#" class="btn btn-sm btn-outline-primary"><i class="fas fa-hands-helping me-1"></i> Women's Ministry</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Associate Pastors Grid -->
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="pastor1.jpng" alt="Evang. Michael">
+                        </div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Apostle Caleb Wamanga</h3>
+                            <div class="leader-title">Associate Pastor   Eastern_Region_Uganda</div>
+                            <p class="leader-bio">Oversees church branches mission in Aloet_Bukedea City. Co-ordinates RMIM's mission efforts in the Teso Region and along Eastern.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="pastor2.png" alt="Prophet David Du Ciel">
+                        </div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Prophet David Du Ciel</h3>
+                            <div class="leader-title">Associate Pastor   Democratic_Repulbic_of_Congo</div>
+                            <p class="leader-bio">Leads the mission department ministry in the Democratic Rpublic of Congo. Highly annointed man of God with leadership experience with about 10 years of ministrial work.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="pastor3.png" alt="Deacon Robert Kim">
+                        </div>
+                        <div class="leader-info">
+                            <h3 class="leader-name">Deacon Robert Kim</h3>
+                            <div class="leader-title">Administrative Director</div>
+                            <p class="leader-bio">Manages church operations and community outreach programs. Former business executive with 20+ years of management experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="core-values">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Our Core Values</h2>
+                    <p class="section-subtitle">The principles that guide everything we do</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="value-card">
+                        <div class="value-number">1</div>
+                        <h4>Divine Revelation</h4>
+                        <p>We believe in God's continuous revelation to His people, providing guidance, wisdom, and direction for every aspect of life.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-card">
+                        <div class="value-number">2</div>
+                        <h4>Biblical Integrity</h4>
+                        <p>All our teachings, practices, and decisions are grounded in the unchanging truth of God's Word.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-card">
+                        <div class="value-number">3</div>
+                        <h4>Compassionate Service</h4>
+                        <p>We demonstrate Christ's love through practical acts of service, meeting both spiritual and physical needs.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-card">
+                        <div class="value-number">4</div>
+                        <h4>Global Community</h4>
+                        <p>We embrace cultural diversity and work to build bridges across nations, ethnicities, and social boundaries.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="value-card">
+                        <div class="value-number">5</div>
+                        <h4>Excellence in Ministry</h4>
+                        <p>We strive for excellence in all our endeavors as an act of worship and testimony to God's greatness.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="value-card">
+                        <div class="value-number">6</div>
+                        <h4>Transformational Growth</h4>
+                        <p>We are committed to the spiritual, emotional, and intellectual growth of every individual in our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Reach -->
+    <section class="global-reach">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="display-5 fw-bold mb-3">Our Global Impact</h2>
+                    <p class="lead">Transforming lives across continents</p>
+                </div>
+            </div>
+            
+            <div class="row" data-aos="zoom-in">
+                <div class="col-md-3">
+                    <div class="counter-item">
+                        <div class="counter" data-target="8">0</div>
+                        <div class="counter-label">Countries</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="counter-item">
+                        <div class="counter" data-target="10000">0</div>
+                        <div class="counter-label">Members Worldwide</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="counter-item">
+                        <div class="counter" data-target="10">0</div>
+                        <div class="counter-label">Churches Planted</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="counter-item">
+                        <div class="counter" data-target="15">0</div>
+                        <div class="counter-label">Years of Service</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="alert alert-light d-inline-block">
+                        <i class="fas fa-globe-americas me-2 text-primary"></i>
+                        <strong>Current Mission Fields:</strong>Uganda, Kenya, Tanzania, Democratic Republic of Congo, Rwanda and Burundi. Entirely rooted within East Africa with its main head quarters in Uganda.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Become Part of Our Story</h2>
+                    <p class="mb-5">Join us in our mission to reveal God's love and transform communities worldwide.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="services.html" class="btn btn-light btn-lg"><i class="fas fa-church me-2"></i>Join a Service</a>
+                        <a href="donate.html" class="btn btn-outline-light btn-lg"><i class="fas fa-hand-holding-heart me-2"></i>Support Our Mission</a>
+                        <a href="contact.html" class="btn btn-light btn-lg"><i class="fas fa-users me-2"></i>Get Connected</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <img src="logo.png" alt="RMIM Logo" height="40" class="mb-3">
+                    <p>Revelation Missions International Ministries is a registered 501(c)(3) non-profit organization dedicated to global evangelism and humanitarian service.</p>
+                    <p class="mt-3"><strong>Founded:</strong> 1998</p>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Our Mission</h5>
+                    <p class="small">"To reveal Christ's love through evangelism, discipleship, and service, transforming individuals and communities worldwide."</p>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="mt-3"><i class="fas fa-envelope"></i> revelationmissionsintl@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> (256) 7601 551992</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2011-2026 Revelation Missions International Ministries. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Annual Report</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Animated counters
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // Lower = faster
+            
+            counters.forEach(counter => {
+                const animate = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(animate, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                // Start animation when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animate();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                observer.observe(counter);
+            });
+            
+            // Leadership card interaction
+            const leaderCards = document.querySelectorAll('.leader-card');
+            leaderCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Timeline animation on scroll
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            timelineItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transition = 'all 0.8s ease';
+                
+                if (item.querySelector('.timeline-year').style.right) {
+                    item.style.transform = 'translateX(-50px)';
+                } else {
+                    item.style.transform = 'translateX(50px)';
+                }
+                
+                timelineObserver.observe(item);
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

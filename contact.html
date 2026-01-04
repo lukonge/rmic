@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Revelation Missions International Ministries</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            background: linear-gradient(rgba(26, 86, 219, 0.9), rgba(30, 58, 138, 0.9)), 
+                        url('../contact-bg.jpg') center/cover no-repeat;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+            margin-top: 76px;
+        }
+        
+        .contact-section {
+            padding: 100px 0;
+        }
+        
+        .contact-form-card, .prayer-form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+        
+        .form-section-title {
+            color: var(--dark-blue);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+            display: inline-block;
+        }
+        
+        .contact-info-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            height: 100%;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        .info-content h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .info-content p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 5px;
+        }
+        
+        .hours-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .map-section {
+            padding: 0 0 100px 0;
+        }
+        
+        #map {
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .staff-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .staff-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .staff-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--primary-blue);
+        }
+        
+        .staff-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .staff-name {
+            color: var(--dark-blue);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .staff-role {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .staff-contact {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .prayer-section {
+            padding: 100px 0;
+        }
+        
+        .prayer-request-card {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .prayer-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+        
+        .urgent-check {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-check-input:checked {
+            background-color: white;
+            border-color: white;
+        }
+        
+        .form-check-label {
+            color: white;
+        }
+        
+        .faq-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .accordion-item {
+            border: none;
+            margin-bottom: 15px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+        
+        .accordion-button {
+            background: white;
+            color: var(--dark-blue);
+            font-weight: 600;
+            border: none;
+            box-shadow: none;
+            padding: 20px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+        
+        .accordion-body {
+            background: white;
+            padding: 20px;
+            color: #64748b;
+        }
+        
+        .contact-success-message {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1060;
+            max-width: 350px;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .social-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-contact a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-contact a:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .emergency-contact {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .contact-form-card, .prayer-form-card, .contact-info-card {
+                padding: 25px;
+            }
+            
+            #map {
+                height: 350px;
+            }
+            
+            .staff-card {
+                margin-bottom: 30px;
+            }
+            
+            .contact-success-message {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="RMIM Logo" height="50">
+                <span class="brand-text">Revelation Missions</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate" href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero" data-aos="fade-down">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Get In Touch</h1>
+            <p class="lead mb-4">We're here to listen, pray with you, and answer your questions</p>
+            <div class="mt-4">
+                <a href="#contact-form" class="btn btn-light btn-lg me-3"><i class="fas fa-envelope me-2"></i>Send Message</a>
+                <a href="#prayer" class="btn btn-outline-light btn-lg"><i class="fas fa-hands-praying me-2"></i>Prayer Request</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Info -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="contact-form-card" id="contact-form">
+                        <h2 class="form-section-title">Send Us a Message</h2>
+                        <form id="mainContactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">Subject *</label>
+                                        <select class="form-select" id="subject" required>
+                                            <option value="">Select a topic...</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="prayer">Prayer Request</option>
+                                            <option value="counseling">Counseling Request</option>
+                                            <option value="membership">Membership Information</option>
+                                            <option value="volunteer">Volunteer Opportunity</option>
+                                            <option value="donation">Donation Inquiry</option>
+                                            <option value="event">Event Information</option>
+                                            <option value="media">Media Inquiry</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" rows="6" required placeholder="How can we help you?"></textarea>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for updates and announcements
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                            
+                            <p class="text-muted mt-3 small">
+                                <i class="fas fa-clock me-1"></i> We typically respond within 24-48 hours
+                            </p>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="contact-info-card">
+                        <h2 class="form-section-title" style="border-color: white; color: white;">Contact Information</h2>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Our Location</h4>
+                                <p>Malaba Town Council</p>
+                                <p>Tororo District</p>
+                                <p>Uganda</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Phone Numbers</h4>
+                                <p>Main Office: (256) 788-338258</p>
+                                <p>Prayer Line: (256) 760-155992</p>
+                                <p>Fax: (256) 782-274180</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Email Addresses</h4>
+                                <p>General: revelationmissionsintl@gmail.com</p>
+                                <p>Prayer: revelationmissionsintl@gmail.com</p>
+                                <p>Support: revelationmissionsintl@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Office Hours</h4>
+                                <ul class="hours-list">
+                                    <li><span>Monday - Thursday:</span> <span>9:00 AM - 5:00 PM</span></li>
+                                    <li><span>Friday:</span> <span>9:00 AM - 3:00 PM</span></li>
+                                    <li><span>Saturday:</span> <span>10:00 AM - 2:00 PM</span></li>
+                                    <li><span>Sunday:</span> <span>Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="social-contact">
+                            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                        
+                        <div class="emergency-contact">
+                            <h5><i class="fas fa-exclamation-triangle me-2"></i>Emergency Pastoral Care</h5>
+                            <p class="mb-1"><strong>24/7 Hotline:</strong> (256) 704-495219</p>
+                            <p class="mb-0 small">For immediate spiritual support and crisis counseling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section class="map-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Find Our Location</h2>
+                    <p class="section-subtitle">Visit us for worship, prayer, or counseling</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-12" data-aos="zoom-in">
+                    <div id="map"></div>
+                </div>
+            </div>s
+
+    <!-- Prayer Request Section -->
+    <section class="prayer-section" id="prayer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="prayer-request-card" data-aos="zoom-in">
+                        <div class="prayer-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <h2 class="text-center mb-4">Submit a Prayer Request</h2>
+                        <p class="text-center mb-4">Our intercessory prayer team is dedicated to praying for your needs. All requests are kept confidential.</p>
+                        
+                        <form id="prayerRequestForm">
+                            <div class="mb-3">
+                                <label for="prayerName" class="form-label">Your Name (Optional)</label>
+                                <input type="text" class="form-control" id="prayerName" placeholder="Name or Anonymous">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="prayerCategory" class="form-label">Prayer Category</label>
+                                <select class="form-select" id="prayerCategory">
+                                    <option value="">Select a category...</option>
+                                    <option value="healing">Healing & Health</option>
+                                    <option value="family">Family & Relationships</option>
+                                    <option value="financial">Financial Breakthrough</option>
+                                    <option value="spiritual">Spiritual Growth</option>
+                                    <option value="guidance">Guidance & Direction</option>
+                                    <option value="protection">Protection & Safety</option>
+                                    <option value="salvation">Salvation for Loved Ones</option>
+                                    <option value="other">Other Needs</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="prayerRequest" class="form-label">Prayer Request *</label>
+                                <textarea class="form-control" id="prayerRequest" rows="5" required placeholder="Please share your prayer need..."></textarea>
+                            </div>
+                            
+                            <div class="urgent-check mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="urgentPrayer">
+                                    <label class="form-check-label" for="urgentPrayer">
+                                        <i class="fas fa-exclamation-circle me-2"></i> This is an urgent prayer need requiring immediate attention
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="prayerFollowup">
+                                <label class="form-check-label" for="prayerFollowup">
+                                    I would like a member of our prayer team to follow up with me
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-light btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Prayer Request
+                                </button>
+                            </div>
+                            
+                            <p class="text-center mt-3 small" style="opacity: 0.9;">
+                                <i class="fas fa-lock me-1"></i> All prayer requests are kept confidential
+                            </p>
+                        </form>
+                    </div>
+                    
+                    <div class="alert alert-info" data-aos="fade-up">
+                        <h5><i class="fas fa-info-circle me-2"></i>Our Prayer Commitment</h5>
+                        <p class="mb-0">Every prayer request submitted is prayed over by our intercessory team for 7 consecutive days. Urgent requests receive immediate attention from our 24/7 prayer warriors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Contacts -->
+    <section class="staff-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Meet Our Contact Team</h2>
+                    <p class="section-subtitle">Direct contacts for specific needs</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3" data-aos="zoom-in">
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="assets/staff1.jpg" alt="Pastor Michael">
+                        </div>
+                        <h3 class="staff-name">Pastor Michael</h3>
+                        <div class="staff-role">Pastoral Care Director</div>
+                        <p class="staff-contact">
+                            <i class="fas fa-envelope me-1"></i> michael@rmim.org<br>
+                            <i class="fas fa-phone me-1"></i> Ext. 101
+                        </p>
+                        <p class="small text-muted">For counseling and spiritual guidance</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="assets/staff2.jpg" alt="Sister Grace">
+                        </div>
+                        <h3 class="staff-name">Sister Grace</h3>
+                        <div class="staff-role">Prayer Coordinator</div>
+                        <p class="staff-contact">
+                            <i class="fas fa-envelope me-1"></i> grace@rmim.org<br>
+                            <i class="fas fa-phone me-1"></i> Ext. 102
+                        </p>
+                        <p class="small text-muted">For prayer requests and intercession</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="assets/staff3.jpg" alt="Deacon Robert">
+                        </div>
+                        <h3 class="staff-name">Deacon Robert</h3>
+                        <div class="staff-role">Administrative Director</div>
+                        <p class="staff-contact">
+                            <i class="fas fa-envelope me-1"></i> robert@rmim.org<br>
+                            <i class="fas fa-phone me-1"></i> Ext. 103
+                        </p>
+                        <p class="small text-muted">For facility use and general inquiries</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="staff-card">
+                        <div class="staff-avatar">
+                            <img src="assets/staff4.jpg" alt="Sister Sarah">
+                        </div>
+                        <h3 class="staff-name">Sister Sarah</h3>
+                        <div class="staff-role">Membership Director</div>
+                        <p class="staff-contact">
+                            <i class="fas fa-envelope me-1"></i> sarah@rmim.org<br>
+                            <i class="fas fa-phone me-1"></i> Ext. 104
+                        </p>
+                        <p class="small text-muted">For new members and visitor follow-up</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Quick answers to common questions</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What are your service times?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our main Sunday worship service runs from 8:00 AM to 2:00 PM. We also have weekly programs including Tuesday Prophetic Prayers (6-8 PM), Friday Deliverance Service (6-9 PM), and various counseling sessions throughout the week. Visit our <a href="services.html">Services page</a> for the complete schedule.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How can I request counseling?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer guidance and counseling sessions every Wednesday and Thursday from 4:00 PM to 7:00 PM. You can walk in during these hours or schedule an appointment by calling our office at (555) 123-4567 ext. 101 or using the contact form above.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Are my prayer requests kept confidential?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, absolutely. All prayer requests are handled with the utmost confidentiality. Only our dedicated prayer team members see your requests, and they are committed to praying discreetly for your needs without sharing details with others.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    How do I become a member?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We welcome new members throughout the year. The process includes attending our New Members Orientation class (held monthly), meeting with a pastor, and completing a membership application. Contact Sister Sarah at ext. 104 or sarah@rmim.org to get started.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 5 -->
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Do you offer online services?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We are currently developing our live streaming capabilities and expect to launch soon. In the meantime, we post sermon recordings and devotional content on our YouTube channel and social media platforms. Subscribe to our newsletter to be notified when live streaming begins.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 6 -->
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="500">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    How can I volunteer at the ministry?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We have numerous volunteer opportunities in areas like hospitality, children's ministry, worship team, prayer ministry, and community outreach. Visit our <a href="events.html">Events page</a> for upcoming volunteer orientation sessions or contact Deacon Robert at ext. 103.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5" data-aos="fade-up">
+                        <p class="lead">Don't see your question answered?</p>
+                        <a href="#contact-form" class="btn btn-primary btn-lg">
+                            <i class="fas fa-question-circle me-2"></i>Ask Your Question
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <img src="assets/logo.png" alt="RMIM Logo" height="40" class="mb-3">
+                    <p>Revelation Missions International Ministries is a registered 501(c)(3) non-profit organization dedicated to global evangelism and humanitarian service.</p>
+                    <div class="mt-3">
+                        <a href="donate.html" class="btn btn-sm btn-outline-light">
+                            <i class="fas fa-heart me-1"></i> Support Our Mission
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Contact Info</h5>
+                    <p class="small mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Revelation Ave, Grace City</p>
+                    <p class="small mb-2"><i class="fas fa-phone me-2"></i> (555) 123-4567</p>
+                    <p class="small mb-3"><i class="fas fa-envelope me-2"></i> info@revelationmissions.org</p>
+                    <h6>24/7 Prayer Line</h6>
+                    <p class="small mb-0">(555) 123-4568</p>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Stay Connected</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="mt-3 small">Subscribe to our newsletter for updates:</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control form-control-sm" placeholder="Your email">
+                        <button class="btn btn-primary btn-sm" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Revelation Missions International Ministries. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Message Template (hidden) -->
+    <div id="successMessageTemplate" class="d-none">
+        <div class="alert alert-success alert-dismissible fade show contact-success-message" role="alert">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle fa-2x"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="alert-heading mb-2">Message Sent!</h5>
+                    <p class="mb-2">Thank you for contacting us. We'll get back to you within 24-48 hours.</p>
+                    <p class="mb-0 small">Confirmation email sent to <strong class="user-email"></strong></p>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Leaflet JS for Map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map
+            const map = L.map('map').setView([40.7128, -74.0060], 15); // NYC coordinates for example
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Add marker
+            const churchIcon = L.divIcon({
+                html: '<i class="fas fa-church fa-2x text-primary"></i>',
+                iconSize: [40, 40],
+                className: 'church-marker'
+            });
+            
+            const marker = L.marker([40.7128, -74.0060], { icon: churchIcon }).addTo(map);
+            marker.bindPopup(`
+                <strong>Revelation Missions International Ministries</strong><br>
+                123 Revelation Avenue<br>
+                Grace City, GC 10001<br>
+                <a href="https://maps.google.com/?q=123+Revelation+Avenue+Grace+City" target="_blank">Get Directions</a>
+            `).openPopup();
+            
+            // Add some points of interest
+            const parkingIcon = L.divIcon({
+                html: '<i class="fas fa-parking fa-lg text-success"></i>',
+                iconSize: [30, 30]
+            });
+            
+            const busIcon = L.divIcon({
+                html: '<i class="fas fa-bus fa-lg text-info"></i>',
+                iconSize: [30, 30]
+            });
+            
+            // Example nearby points
+            L.marker([40.7135, -74.0080], { icon: parkingIcon })
+                .addTo(map)
+                .bindPopup('Main Parking Lot<br>200+ spaces available');
+            
+            L.marker([40.7120, -74.0045], { icon: busIcon })
+                .addTo(map)
+                .bindPopup('Bus Stop<br>Lines 12, 45, 78');
+            
+            L.marker([40.7115, -74.0075], { icon: busIcon })
+                .addTo(map)
+                .bindPopup('Subway Station<br>Grace City Line');
+            
+            // Contact form submission
+            const contactForm = document.getElementById('mainContactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    newsletter: document.getElementById('newsletter').checked
+                };
+                
+                // Show loading state
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    showSuccessMessage(formData.email, 'contact');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Scroll to top to see success message
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                }, 1500);
+            });
+            
+            // Prayer request form submission
+            const prayerForm = document.getElementById('prayerRequestForm');
+            prayerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('prayerName').value || 'Anonymous',
+                    category: document.getElementById('prayerCategory').value,
+                    request: document.getElementById('prayerRequest').value,
+                    urgent: document.getElementById('urgentPrayer').checked,
+                    followup: document.getElementById('prayerFollowup').checked
+                };
+                
+                // Show loading state
+                const submitBtn = prayerForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    showSuccessMessage(formData.name === 'Anonymous' ? 'your prayer' : formData.name, 'prayer');
+                    
+                    // Reset form
+                    prayerForm.reset();
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Show special message for urgent prayers
+                    if (formData.urgent) {
+                        setTimeout(() => {
+                            const urgentAlert = document.createElement('div');
+                            urgentAlert.className = 'alert alert-warning alert-dismissible fade show mt-3';
+                            urgentAlert.innerHTML = `
+                                <h6><i class="fas fa-exclamation-triangle me-2"></i>Urgent Prayer Alert</h6>
+                                <p class="mb-0">Your urgent prayer request has been forwarded to our 24/7 prayer team. They are praying for you right now.</p>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            `;
+                            prayerForm.parentNode.insertBefore(urgentAlert, prayerForm.nextSibling);
+                        }, 500);
+                    }
+                    
+                }, 1500);
+            });
+            
+            // Function to show success messages
+            function showSuccessMessage(identifier, type) {
+                const template = document.getElementById('successMessageTemplate').cloneNode(true);
+                const successMessage = template.querySelector('.alert');
+                successMessage.classList.remove('d-none');
+                
+                if (type === 'contact') {
+                    successMessage.querySelector('.alert-heading').textContent = 'Message Sent!';
+                    successMessage.querySelector('p').innerHTML = 'Thank you for contacting us. We\'ll get back to you within 24-48 hours.';
+                    successMessage.querySelector('.user-email').textContent = identifier;
+                } else if (type === 'prayer') {
+                    successMessage.classList.add('alert-info');
+                    successMessage.querySelector('.fa-check-circle').className = 'fas fa-pray fa-2x';
+                    successMessage.querySelector('.alert-heading').textContent = 'Prayer Request Submitted!';
+                    successMessage.querySelector('p').innerHTML = 'Thank you for sharing your prayer need. Our intercessory team will pray for you for 7 consecutive days.';
+                    successMessage.querySelector('.user-email').textContent = identifier;
+                }
+                
+                document.body.appendChild(successMessage);
+                
+                // Auto remove after 8 seconds
+                setTimeout(() => {
+                    if (successMessage.parentNode) {
+                        const bsAlert = new bootstrap.Alert(successMessage);
+                        bsAlert.close();
+                    }
+                }, 8000);
+            }
+            
+            // FAQ accordion animation
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('.fa');
+                    if (icon) {
+                        if (this.classList.contains('collapsed')) {
+                            icon.className = 'fas fa-minus ms-auto';
+                        } else {
+                            icon.className = 'fas fa-plus ms-auto';
+                        }
+                    }
+                });
+            });
+            
+            // Add click event to scroll to form when FAQ button is clicked
+            document.querySelectorAll('a[href="#contact-form"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById('contact-form').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+            
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

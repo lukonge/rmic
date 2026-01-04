@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Programs - Revelation Missions International Ministries</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Services Page Specific Styles */
+        .services-hero {
+            background: linear-gradient(rgba(26, 86, 219, 0.9), rgba(30, 58, 138, 0.9)), 
+                        url('../assets/services-bg.jpg') center/cover no-repeat;
+            padding: 150px 0 80px;
+            color: white;
+            text-align: center;
+            margin-top: 76px;
+        }
+        
+        .program-schedule {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-blue);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-day {
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .program-time {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .program-title {
+            font-size: 1.4rem;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        
+        .program-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+        
+        .highlight-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border-left: 5px solid #10b981;
+        }
+        
+        .highlight-card .program-day,
+        .highlight-card .program-title,
+        .highlight-card .program-description {
+            color: white;
+        }
+        
+        .highlight-card .program-icon {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .highlight-card .program-time {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .ministries-section {
+            padding: 80px 0;
+        }
+        
+        .ministry-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .ministry-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ministry-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .service-note {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .time-slot {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-features li i {
+            color: var(--primary-blue);
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .program-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo.png" alt="RMIM Logo" height="50">
+                <span class="brand-text">Revelation Missions</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate" href="donate.html">Donate</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Hero -->
+    <section class="services-hero" data-aos="fade-down">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Weekly Church Programs</h1>
+            <p class="lead mb-4">Experience God's presence through our diverse weekly services and ministries</p>
+            <p class="mb-0"><i class="fas fa-clock me-2"></i>All services are held at our main sanctuary unless otherwise specified</p>
+        </div>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="program-schedule">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Weekly Service Schedule</h2>
+                    <p class="section-subtitle">Join us throughout the week for spiritual growth and fellowship</p>
+                </div>
+            </div>
+            
+            <!-- Sunday - Main Service -->
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="program-card highlight-card" data-aos="fade-up">
+                        <div class="row align-items-center">
+                            <div class="col-lg-2 text-center">
+                                <div class="program-icon">
+                                    <i class="fas fa-church"></i>
+                                </div>
+                                <div class="program-day">SUNDAY</div>
+                            </div>
+                            <div class="col-lg-7">
+                                <h3 class="program-title">Sunday Worship Service</h3>
+                                <p class="program-description">Our main weekly worship experience featuring powerful praise and worship, 
+                                anointed preaching of God's Word, communion, altar call, and special ministrations. 
+                                Children's church and teen ministry run concurrently.</p>
+                                
+                                <div class="service-note">
+                                    <h5><i class="fas fa-info-circle me-2"></i>Service Breakdown:</h5>
+                                    <div class="row mt-3">
+                                        <div class="col-md-4">
+                                            <div class="time-slot">8:00 AM - 9:30 AM</div>
+                                            <p class="small mt-2">Morning Prayer & Preparation</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="time-slot">9:30 AM - 10:30 AM</div>
+                                            <p class="small mt-2">Praise & Worship Session</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="time-slot">10:30 AM - 2:00 PM</div>
+                                            <p class="small mt-2">Word & Ministry Service</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <ul class="service-features">
+                                    <li><i class="fas fa-check-circle"></i> Live worship band and choir</li>
+                                    <li><i class="fas fa-check-circle"></i> Children's ministry (Ages 3-12)</li>
+                                    <li><i class="fas fa-check-circle"></i> Teen church (Ages 13-18)</li>
+                                    <li><i class="fas fa-check-circle"></i> Prayer and counseling available after service</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 text-center">
+                                <div class="program-time mb-3">
+                                    <i class="fas fa-clock me-2"></i>8:00 AM - 2:00 PM
+                                </div>
+                                <div class="mt-4">
+                                    <span class="badge bg-success mb-2">Main Sanctuary</span>
+                                    <span class="badge bg-info mb-2">Live Stream Available</span>
+                                    <span class="badge bg-warning">Children's Church</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Weekly Programs Grid -->
+            <div class="row g-4">
+                <!-- Monday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <div class="program-day">MONDAY</div>
+                        <h3 class="program-title">Servants Prayer Meeting</h3>
+                        <p class="program-description">A dedicated prayer session for church workers, volunteers, and ministry leaders. 
+                        We intercede for the church, community, and personal ministry assignments.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>6:00 PM - 7:30 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Prayer Chapel</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tuesday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="program-day">TUESDAY</div>
+                        <h3 class="program-title">Prophetic Prayers & Declarations</h3>
+                        <p class="program-description">Experience the power of prophetic intercession. This service focuses on 
+                        declaring God's promises, breaking generational curses, and receiving divine direction.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>6:00 PM - 8:00 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Main Sanctuary</span>
+                            <span class="badge bg-danger">Power Packed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wednesday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="program-day">WEDNESDAY</div>
+                        <h3 class="program-title">Guidance & Counseling Session</h3>
+                        <p class="program-description">Professional biblical counseling for individuals, couples, and families. 
+                        Address life challenges with godly wisdom and practical solutions.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>4:00 PM - 7:00 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Counseling Center</span>
+                            <span class="badge bg-info">By Appointment</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thursday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="program-day">THURSDAY</div>
+                        <h3 class="program-title">Guidance & Counseling Session</h3>
+                        <p class="program-description">Continued counseling services focusing on youth, career guidance, 
+                        and pre-marital counseling. Walk-in and scheduled sessions available.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>4:00 PM - 7:00 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Counseling Center</span>
+                            <span class="badge bg-info">By Appointment</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Friday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-star-of-david"></i>
+                        </div>
+                        <div class="program-day">FRIDAY</div>
+                        <h3 class="program-title">Deliverance & Freedom Service</h3>
+                        <p class="program-description">A powerful service dedicated to spiritual warfare, deliverance, 
+                        and breaking bondages. Experience liberation and healing through Jesus Christ.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>6:00 PM - 9:00 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Main Sanctuary</span>
+                            <span class="badge bg-danger">Deliverance Focus</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Saturday -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="program-day">SATURDAY</div>
+                        <h3 class="program-title">Choir Practice & Music Ministry</h3>
+                        <p class="program-description">Weekly rehearsal for all choir members and musicians. 
+                        Includes vocal training, harmony practice, and preparation for Sunday worship.</p>
+                        <div class="program-time">
+                            <i class="fas fa-clock me-2"></i>10:00 AM - 1:00 PM
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-secondary">Music Room</span>
+                            <span class="badge bg-warning">Members Only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Ministries -->
+    <section class="ministries-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-12">
+                    <h2 class="section-title">Special Ministries & Groups</h2>
+                    <p class="section-subtitle">Join one of our specialized ministry groups</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="zoom-in">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h4>Children's Ministry</h4>
+                        <p>Ages 3-12 | Sunday School & Special Events</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Youth Ministry</h4>
+                        <p>Ages 13-25 | Friday Nights & Special Events</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">
+                            <i class="fas fa-people-carry"></i>
+                        </div>
+                        <h4>Women's Fellowship</h4>
+                        <p>Monthly Meetings | Prayer & Empowerment</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="ministry-card">
+                        <div class="ministry-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h4>Men's Ministry</h4>
+                        <p>Bi-weekly Meetings | Accountability & Growth</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Reminder -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Can't Make It In Person?</h2>
+                    <p class="mb-4">Join our live stream every Sunday at 9:30 AM for the full worship experience from anywhere in the world.</p>
+                    <div class="alert alert-warning d-inline-block">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Note:</strong> Live streaming feature will be available soon
+                    </div>
+                    <div class="mt-4">
+                        <a href="events.html" class="btn btn-light btn-lg me-3"><i class="fas fa-calendar me-2"></i>View Full Calendar</a>
+                        <a href="contact.html" class="btn btn-outline-light btn-lg"><i class="fas fa-question-circle me-2"></i>Get Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <img src="assets/logo.png" alt="RMIM Logo" height="40" class="mb-3">
+                    <p>Revelation Missions International Ministries is a registered 501(c)(3) non-profit organization dedicated to global evangelism and humanitarian service.</p>
+                </div>
+                <div class="col-lg-2">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Service Times</h5>
+                    <ul class="footer-links">
+                        <li><strong>Sunday:</strong> 8:00 AM - 2:00 PM</li>
+                        <li><strong>Tuesday:</strong> 6:00 PM - 8:00 PM</li>
+                        <li><strong>Friday:</strong> 6:00 PM - 9:00 PM</li>
+                        <li><strong>Office Hours:</strong> Mon-Fri 9AM-5PM</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="mt-3"><i class="fas fa-envelope"></i> revelationmissionsintl@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> (256) 7601 155992</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2011 Revelation Missions International Ministries. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Service reminder functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get current day and time
+            const now = new Date();
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const currentDay = days[now.getDay()];
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            // Highlight today's service
+            const programCards = document.querySelectorAll('.program-card');
+            programCards.forEach(card => {
+                const dayElement = card.querySelector('.program-day');
+                if (dayElement && dayElement.textContent.includes(currentDay.toUpperCase())) {
+                    card.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.3)';
+                    card.style.borderColor = '#10b981';
+                    
+                    // Add "Today" badge
+                    const badge = document.createElement('span');
+                    badge.className = 'badge bg-success position-absolute';
+                    badge.style.top = '15px';
+                    badge.style.right = '15px';
+                    badge.innerHTML = '<i class="fas fa-calendar-day me-1"></i> Today';
+                    card.style.position = 'relative';
+                    card.appendChild(badge);
+                }
+            });
+            
+            // Show next service notification
+            const serviceSchedule = {
+                'SUNDAY': { start: 8, end: 14 },
+                'MONDAY': { start: 18, end: 19.5 },
+                'TUESDAY': { start: 18, end: 20 },
+                'WEDNESDAY': { start: 16, end: 19 },
+                'THURSDAY': { start: 16, end: 19 },
+                'FRIDAY': { start: 18, end: 21 },
+                'SATURDAY': { start: 10, end: 13 }
+            };
+            
+            // Check if current time is within any service
+            let nextService = null;
+            for (const [day, times] of Object.entries(serviceSchedule)) {
+                const dayIndex = days.indexOf(day.charAt(0) + day.slice(1).toLowerCase());
+                
+                if (dayIndex === now.getDay()) {
+                    const currentTime = currentHour + currentMinute / 60;
+                    if (currentTime >= times.start && currentTime <= times.end) {
+                        // Service is ongoing
+                        showServiceNotification(`Current: ${day} Service is ongoing`);
+                        break;
+                    } else if (currentTime < times.start) {
+                        // Service later today
+                        const hoursLeft = Math.floor(times.start - currentTime);
+                        const minutesLeft = Math.round((times.start - currentTime - hoursLeft) * 60);
+                        showServiceNotification(`${day} service starts in ${hoursLeft}h ${minutesLeft}m`);
+                        break;
+                    }
+                } else if (dayIndex > now.getDay() || (dayIndex === 0 && now.getDay() === 6)) {
+                    // Next service this week
+                    const daysUntil = dayIndex > now.getDay() ? dayIndex - now.getDay() : 1;
+                    nextService = { day, daysUntil, times };
+                    break;
+                }
+            }
+            
+            if (nextService && !document.querySelector('.service-notification')) {
+                const dayName = nextService.day.charAt(0) + nextService.day.slice(1).toLowerCase();
+                showServiceNotification(`Next: ${dayName} service in ${nextService.daysUntil} day${nextService.daysUntil > 1 ? 's' : ''}`);
+            }
+            
+            function showServiceNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'alert alert-info alert-dismissible fade show service-notification position-fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.zIndex = '1050';
+                notification.style.maxWidth = '350px';
+                notification.innerHTML = `
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    <h6><i class="fas fa-bell me-2"></i>Service Reminder</h6>
+                    <p class="mb-0">${message}</p>
+                `;
+                document.body.appendChild(notification);
+            }
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>
